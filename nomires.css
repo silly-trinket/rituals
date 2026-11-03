@@ -1,0 +1,441 @@
+/* NO MIRES THE RETURN OF THE KING */
+ 
+/*VARIABLES*/
+ 
+:root:has(.nomires), :root:has(.nomires) *, :root:has(.nomires) *::before, :root:has(.nomires) *::after {
+  /* ACENTOS Y TEXTO */
+  --accent1:#395a5a;
+  --accent2:#2f4d4d;
+  --links1:#bbb;
+  --links2:#2f4d4d;
+  --text:#999;
+  --subtitle:#ccc;
+  --title:#395a5a;
+  /* FONDOS */
+  --bckg:url('https://i.imgur.com/K6ha5m1.png');
+  --bckg-color:#2f2f2f;
+  --bckg-blend:multiply;
+  --dbckg0:#111111bf;
+  /* BORDES */
+  --border1:1px solid var(--border1-c);
+  --border2:1px solid var(--border2-c);
+  --border3:16px solid var(--border3-c);
+  --border1-c:#161616;
+  --border2-c:#1c1c1c;
+  --border3-c:#0a0a0a80;
+  /* FUENTES */
+  --f-titles:'Archivo Black', sans-serif;
+  --f-body:'Open Sans', sans-serif;
+  --f-mono:'Space Mono', monospace;
+  /* TAMAÑOS DE TEXTO */
+  --fs-big:3rem;
+  --fs-body:14px;
+  --fs-tiny:.7rem;
+  /* EFECTOS */
+  --effect1:var(--accent2);
+  --effect1-blend:multiply;
+  --effect2:#000;
+  --effect2-blend:color;
+  --blur:blur(10px);
+}
+ 
+/*ESTILO; edita solo si sabes lo que haces*/
+ 
+body#phpbb:has(a.mainmenu[href^="/register"]) {
+  overflow:hidden;
+}
+ 
+:where(html,body#phpbb):has(a.mainmenu[href^="/register"]), .nomires, html:has(.nomires) {
+  font:var(--fs-body) var(--f-body);
+  color:var(--text);
+}
+ 
+body#phpbb.nomires {
+  background-image:var(--bckg);
+  background-color:var(--bckg-color);
+  background-position:center;
+  background-size: cover;
+  background-blend-mode:var(--bckg-blend);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  height:100dvh;
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:1fr;
+  place-content:center;
+  padding:0!important;
+  & a {
+    color:var(--links1);
+    &:hover {
+      color:var(--links2);
+    }
+  }
+}
+ 
+#nomires {
+  margin-inline:auto;
+  width:clamp(30rem, 60%, 60rem);
+  background:var(--dbckg0);
+  backdrop-filter:var(--blur);
+  background-clip:padding-box;
+  border:var(--border3);
+  outline:var(--border2);
+  aspect-ratio:5/2.5;
+  max-height:65dvh;
+  gap:1px;
+  display:grid;
+  grid-template-columns:1fr 1.25fr;
+  grid-template-rows:min-content min-content 1fr min-content;
+  grid-template-areas:
+    'links links'
+    'img title'
+    'img text'
+    'form form';
+  & > div {
+    outline:var(--border1);
+  }
+  & > .nm-img {
+    grid-area:img;
+    position:relative;
+    &::before, &::after {
+      content:'';
+      position:absolute;
+      inset:0;
+    }
+    &::before {
+      background:var(--effect1);
+      mix-blend-mode:var(--effect1-blend);
+      z-index:-1;
+    }
+    &::after {
+      background:var(--effect2);
+      mix-blend-mode:var(--effect2-blend);
+      z-index:-2;
+    }
+    & img {
+      width:100%;
+      height:100%;
+      position:relative;
+      z-index:-3;
+      object-position:center;
+      object-fit:cover;
+    }
+  }
+  & > .nm-title {
+    grid-area:title;
+    border-bottom:var(--border1);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:3rem;
+    text-align:center;
+    & b {
+      font: var(--fs-big) var(--f-titles);
+      text-transform:uppercase;
+      line-height:1em;
+      color:var(--title);
+    }
+    & i {
+      font:var(--fs-tiny) var(--f-mono);
+      text-transform:uppercase;
+      line-height:1em;
+      color:var(--subtitle);
+      max-width:60%;
+      margin-inline:auto;
+      text-align:justify;
+      text-align-last:center;
+    }
+  }
+  & > .nm-text {
+    grid-area:text;
+    font-size:.9em;
+    line-height:1.3em;
+    text-align:justify;
+    border:2em solid transparent;
+    border-right-width:1rem;
+    padding-right:1rem;
+    overflow:auto;
+    &::-webkit-scrollbar { width:2px; }
+    &::-webkit-scrollbar-thumb { background:var(--accent2); }
+  }
+  & > .nm-links {
+    grid-area:links;
+    gap:1px;
+    display:flex;
+    justify-content:center;
+    align-items:stretch;
+    & > a {
+      outline:var(--border1);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:2em;
+      width:100%;
+      font:700 var(--fs-tiny) var(--f-mono);
+      text-transform:uppercase;
+    }
+  }
+  & > .nm-form {
+    grid-area:form;
+    & form {
+      display:flex;
+      justify-content:center;
+      align-items:stretch;
+      height:3rem;
+      gap:1px;
+      overflow:hidden;
+      & > span {
+        display:flex;
+        justify-content:center;
+        align-items:stretch;
+        outline:var(--border1);
+        flex-grow:1;
+        & > i {
+          width:3rem;
+          flex-shrink:0;
+          border-right:var(--border1);
+          align-content:center;
+          text-align:center;
+          color:var(--accent1);
+        }
+        & input {
+          flex-grow:1;
+          background:none;
+          outline:none;
+          border:0;
+          min-width:0;
+          width:0!important;
+          color:var(--text);
+          padding:0 1em;
+          font-size:.8em;
+          &:-internal-autofill-selected {
+            background-clip:text;
+            color:transparent;
+            -webkit-text-fill-color:var(--subtitle);
+            font-style:italic;
+          }
+        }
+      }
+      & > a {
+        width:2rem;
+        flex-shrink:0;
+        border-right:var(--border1);
+        align-content:center;
+        text-align:center;
+      }
+      & > label, & > input.button1 {
+        background:none;
+        padding:0 2em;
+        border:0;
+        outline:0;
+        place-content:center;
+        font:700 var(--fs-tiny) var(--f-mono);
+        text-transform:uppercase;
+        flex-shrink:0;
+        color:var(--text);
+        cursor:pointer;
+        &:is(.button1) {
+          color:var(--links1);
+          border-left:var(--border1);
+          font:700 calc(var(--fs-tiny) + .025rem) var(--f-mono);
+          &:hover { color:var(--links2); }
+        }
+        & [type="checkbox"] {
+          display:none;
+        }
+        &:has(*:checked) {
+          color:var(--accent1);
+        }
+      }
+    }
+  }
+}
+ 
+.nomires :where(.sd-cmp-2jVB1, .sd-cmp-1wlYk) {
+  display: none;
+}
+ 
+/*REGISTRO, PUEDES BORRAR HASTA EL SIGUIENTE COMENTARIO SI NO TE HACE FALTA*/
+.nomires-registro {
+  & #nomiresSafe {
+    margin-inline:auto;
+    width:clamp(30rem, 60%, 60rem);
+    background:var(--dbckg0);
+    backdrop-filter:var(--blur);
+    background-clip:padding-box;
+    border:var(--border3);
+    outline:var(--border2);
+    aspect-ratio:5/2.5;
+    max-height:65dvh;
+    overflow:auto;
+    &::-webkit-scrollbar {
+      width:12px;
+      background:var(--dbckg0);
+      border-left:var(--border1);
+    }
+    &::-webkit-scrollbar-thumb {
+      border:5px solid transparent;
+      background-clip:padding-box;
+      background-color:var(--accent2);
+    }
+    @supports (-moz-background-clip) {
+      scrollbar-width:thin;
+      scrollbar-color:var(--accent2) var(--dbckg0);
+    }
+  }
+  & span:is(.corners-top, .corners-bottom) {
+    display:none;
+  }
+  & .panel {
+    background:none;
+    padding:20px;
+    margin:0;
+    border:0;
+    color:inherit;
+    & p { font-size:var(--fs-body); }
+    &:has(h2.u) p {
+      text-align:justify;
+    }
+    &+&:has(.cgu-buttons) {
+      padding:0;
+      border-top:var(--border1);
+      & p { margin:0; }
+      & .cgu-buttons {
+        width:100%!important;
+        height:100%;
+        padding:2em;
+        font:700 var(--fs-tiny) var(--f-mono);
+        text-transform:uppercase;
+        background:none;
+        border:0;
+        outline:0;
+        color:var(--links1);
+        &:hover {
+          color:var(--links2);
+        }
+      }
+    }
+  }
+  & h2.u {
+    margin:-20px -20px 20px;
+    border-bottom:var(--border1);
+    padding:20px;
+    text-align:center;
+    font:var(--fs-big) var(--f-titles);
+    text-transform:uppercase;
+    color:var(--accent1);
+  }
+  & span[style="color:red"] {
+    color:var(--subtitle)!important;
+    border:var(--border1);
+    display:block;
+    background:var(--dbckg0);
+    padding:15px;
+    text-align-last:center;
+    font:var(--fs-tiny) var(--f-mono);
+    text-transform:uppercase;
+    margin-top:-1rem;
+  }
+  & div[align="center"] div[align="justify"] {
+    display:grid!important;
+    grid-template-columns: 1fr 1fr;
+    text-align:center;
+    place-content:center;
+    font:700 var(--fs-tiny) var(--f-mono);
+    text-transform:uppercase;
+    & p, & label {
+      text-align:center;
+      font:700 var(--fs-tiny) var(--f-mono);
+      cursor:pointer;
+    }
+  }
+ 
+  & #cp-main, & form#form_confirm {
+    margin:0;
+    float:none;
+    width:100%;
+    & .panel {
+      padding:0;
+      background:none;
+      font-size:var(--fs-body);
+      & label, & dt {
+        color:var(--subtitle);
+        font-size:var(--fs-body);
+        color:var(--subtitle);
+        font-weight:700;
+        & * {
+          color:inherit!important;
+        }
+      }
+      & input, & .inputbox, & select {
+        background:var(--dbckg0);
+        border:var(--border1);
+        color:var(--text);
+        font:var(--fs-body) var(--f-body);
+        padding:.5em;
+        &:-internal-autofill-selected {
+          background-clip:text;
+          -webkit-text-fill-color:var(--subtitle);
+        }
+        &[type="radio"], &[type="checkbox"] {
+          filter:invert(1) brightness(30%) contrast(.8);
+          &:checked {
+            accent-color:var(--accent1);
+            filter:invert(1) hue-rotate(180deg) brightness(.6) contrast(1.5);
+          }
+        }
+      }
+    }
+    & .button1, & .button2 {
+      background:var(--dbckg0);
+      color:var(--links1);
+      font:700 var(--fs-tiny) var(--f-mono);
+      text-transform:uppercase;
+      padding:1em 2em;
+      border:var(--border1);
+      &:hover {
+        color:var(--links2);
+      }
+    }
+  }
+  & h1.page-title {
+    margin:0;
+    border:0;
+    font:calc(var(--fs-big) * .8) var(--f-titles);
+    text-align:center;
+    color:var(--accent1)!important;
+    text-transform:uppercase;
+  }
+  
+}
+/*REGISTRO, PUEDES BORRAR DESDE EL ANTERIOR COMENTARIO SI NO TE HACE FALTA*/
+ 
+/*COSAS DEL JS, NO TOQUES*/
+.unloaded { opacity:0; }
+html { background:black; }
+body#phpbb { transition:opacity ease 1s; }
+ 
+/*CORRECCIÓN UPDATE VER CONTRASEÑA*/
+ 
+.password-container {
+flex-grow: 1;
+align-items: stretch;
+gap:0px;
+& input {
+margin:0;
+}
+& img {
+padding: .9rem;
+filter:none;
+transition:ease .4s;
+&.show_hide_pwd.on {
+filter:none;
+padding:.85rem;
+}
+}
+}
+ 
+/*CORRECCIÓN UPDATE VER CONTRASEÑA*/
+ 
+/* NO MIRES THE RETURN OF THE KING */
