@@ -4,8 +4,8 @@
  
 :root:has(.nomires), :root:has(.nomires) *, :root:has(.nomires) *::before, :root:has(.nomires) *::after {
   /* ACENTOS Y TEXTO */
-  --accent1:#395a5a;
-  --accent2:#2f4d4d;
+  --accent1:#8b6d51;
+  --accent2:#695951;
   --links1:#bbb;
   --links2:#2f4d4d;
   --text:#999;
@@ -134,7 +134,7 @@ body#phpbb.nomires {
       font: var(--fs-big) var(--f-titles);
       text-transform:uppercase;
       line-height:1em;
-      color:var(--title);
+      color:#5d514b;
     }
     & i {
       font:var(--fs-tiny) var(--f-mono);
